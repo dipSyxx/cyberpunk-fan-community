@@ -15,19 +15,19 @@ export function AccountControls({ username, signingOut, onOpen, onSignOut, onPro
     <div aria-label="Community account" className="account-controls" role="group">
       {username ? (
         <>
-          <NavLink className="account-controls__profile" onClick={onProfile} title={`@${username}`} to="/profile">
+          <NavLink className="surface-action" onClick={onProfile} title={`@${username}`} to="/profile">
             <GlitchContent>Profile</GlitchContent>
           </NavLink>
-          <button disabled={signingOut} onClick={(event) => onSignOut(event.currentTarget)} type="button">
+          <button className="surface-action" disabled={signingOut} onClick={(event) => onSignOut(event.currentTarget)} type="button">
             <GlitchContent>{signingOut ? 'Logging out…' : 'Log out'}</GlitchContent>
           </button>
         </>
       ) : (
         <>
-          <button aria-haspopup="dialog" onClick={(event) => onOpen('login', event.currentTarget)} type="button">
+          <button aria-haspopup="dialog" className="surface-action surface-action--primary" onClick={(event) => onOpen('login', event.currentTarget)} type="button">
             <GlitchContent>Log in</GlitchContent>
           </button>
-          <button aria-haspopup="dialog" className="account-controls__register" onClick={(event) => onOpen('register', event.currentTarget)} type="button">
+          <button aria-haspopup="dialog" className="surface-action" onClick={(event) => onOpen('register', event.currentTarget)} type="button">
             <GlitchContent>Register</GlitchContent>
           </button>
         </>

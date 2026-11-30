@@ -45,24 +45,24 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
       }}
       ref={dialogRef}
     >
-      <div aria-hidden="true" className="cybr-btn mobile-menu__glitch">
+      <div aria-hidden="true" className="mobile-menu__glitch">
         <div className="cybr-btn__glitch mobile-menu__glitch-layer">
           <div className="mobile-menu__topline">
             <h2>Navigation</h2>
-            <span className="mobile-menu__glitch-close">Close</span>
+            <span className="surface-action">Close</span>
           </div>
           <div className="mobile-menu__nav">
-            {navigationItems.map((item, index) => {
+            {navigationItems.map((item) => {
               const isActive = item.end
                 ? pathname === item.to
                 : pathname.startsWith(item.to)
 
               return (
                 <div
-                  className={`mobile-menu__link mobile-menu__link--${index + 1}${isActive ? ' is-active' : ''}`}
+                  className="surface-action mobile-menu__link"
+                  aria-current={isActive ? 'page' : undefined}
                   key={item.to}
                 >
-                  <span className="mobile-menu__link-index">0{index + 1}</span>
                   <strong>{item.label}</strong>
                   <span className="mobile-menu__link-arrow">→</span>
                 </div>
@@ -75,7 +75,7 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
         <h2 id="mobile-navigation-title">Navigation</h2>
         <button
           aria-label="Close navigation menu"
-          className="mobile-menu__close"
+          className="surface-action"
           onClick={onClose}
           type="button"
         >
@@ -83,18 +83,15 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
         </button>
       </div>
       <nav aria-label="Mobile navigation" className="mobile-menu__nav">
-        {navigationItems.map((item, index) => (
+        {navigationItems.map((item) => (
           <NavLink
-            className={({ isActive }) =>
-              `mobile-menu__link mobile-menu__link--${index + 1}${isActive ? ' is-active' : ''}`
-            }
+            className="surface-action mobile-menu__link"
             end={item.end}
             key={item.to}
             onClick={onClose}
             to={item.to}
           >
             <GlitchContent>
-              <span className="mobile-menu__link-index" aria-hidden="true">0{index + 1}</span>
               <strong>{item.label}</strong>
               <span className="mobile-menu__link-arrow" aria-hidden="true">→</span>
             </GlitchContent>

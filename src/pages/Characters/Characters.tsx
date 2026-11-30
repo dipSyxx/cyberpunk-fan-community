@@ -77,7 +77,7 @@ export function Characters() {
       <section aria-label="Character catalog" className="character-toolbar" id="character-catalog" tabIndex={-1}>
         <div aria-label="Filter characters" className="filter-chips" role="group">
           {filters.map((option) => (
-            <button aria-pressed={filter === option.value} key={option.value} onClick={() => setSearchParams(
+            <button aria-pressed={filter === option.value} className="surface-action" key={option.value} onClick={() => setSearchParams(
               option.value === 'all' ? {} : { filter: option.value }, { replace: true },
             )} type="button"><GlitchContent>{option.label}</GlitchContent></button>
           ))}
@@ -119,7 +119,7 @@ export function Characters() {
               <button
                 aria-label={`${value} star${value === 1 ? '' : 's'}`}
                 aria-checked={rating === value}
-                className={value <= rating ? 'is-active' : undefined}
+                className={`surface-action${value <= rating ? ' is-active' : ''}`}
                 key={value}
                 onClick={() => void rate(value)}
                 role="radio"

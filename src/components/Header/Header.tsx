@@ -16,10 +16,6 @@ const navigationItems = [
   { to: '/community', label: 'Community', end: false },
 ]
 
-const desktopNavigationItems = navigationItems.filter(
-  (item) => item.to !== '/community',
-)
-
 export function Header() {
   const { authenticate, site: { profile } } = useCommunity()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -86,11 +82,9 @@ export function Header() {
           </NavLink>
 
           <nav aria-label="Primary navigation" className="desktop-navigation" ref={desktopNavRef}>
-            {desktopNavigationItems.map((item) => (
+            {navigationItems.map((item) => (
               <NavLink
-                className={({ isActive }) =>
-                  isActive ? 'is-active' : undefined
-                }
+                className="surface-action"
                 end={item.end}
                 key={item.to}
                 to={item.to}
@@ -98,14 +92,6 @@ export function Header() {
                 <GlitchContent>{item.label}</GlitchContent>
               </NavLink>
             ))}
-            <NavLink
-              className={({ isActive }) =>
-                `desktop-navigation__cta${isActive ? ' is-active' : ''}`
-              }
-              to="/community"
-            >
-              <GlitchContent>Community</GlitchContent>
-            </NavLink>
             {accountControls}
           </nav>
 
@@ -114,7 +100,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
             aria-label="Open navigation menu"
-            className="menu-button"
+            className="surface-action surface-action--primary menu-button"
             onClick={() => setMenuOpen(true)}
             ref={menuButtonRef}
             type="button"

@@ -167,7 +167,7 @@ export function Outings({ savedDistrictIds }: { savedDistrictIds: string[] }) {
           </div>
         )}
         {resource.loading && <p role="status">Loading outings?</p>}
-        {resource.error && <div role="alert">{resource.error.message} <button type="button" onClick={resource.retry}><GlitchContent>Retry</GlitchContent></button></div>}
+        {resource.error && <div role="alert">{resource.error.message} <button className="surface-action" type="button" onClick={resource.retry}><GlitchContent>Retry</GlitchContent></button></div>}
         {!profile && <p>Log in to start outings and save clues.</p>}
         {displayedOuting && (!incomingClue || activeOuting) && (
           <>

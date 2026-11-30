@@ -16,7 +16,6 @@
   --font-body: 'Inter', system-ui, sans-serif;
   --content-width: 90rem;
   --header-height: 4.5rem;
-  --radius-small: 0.4rem;
-  --radius-medium: 0.85rem;
-  --radius-large: 1.25rem;
+  --radius-control: 6px;
+  --radius-panel: 12px;
 }

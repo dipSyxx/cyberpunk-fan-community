@@ -1,6 +1,11 @@
 import type { ButtonHTMLAttributes, PropsWithChildren } from 'react'
 import { Link } from 'react-router-dom'
-import { GlitchLayer } from './GlitchContent'
+import { GlitchContent } from './GlitchContent'
+
+const actionVariants = {
+  primary: 'surface-action surface-action--primary',
+  secondary: 'surface-action',
+}
 
 interface LinkButtonProps extends PropsWithChildren {
   to: string
@@ -13,13 +18,8 @@ export function LinkButton({
   children,
 }: LinkButtonProps) {
   return (
-    <Link className={`button cybr-btn button--${variant}`} to={to}>
-      <span>{children}</span>
-      <span aria-hidden="true">_</span>
-      <GlitchLayer>{children}_</GlitchLayer>
-      <span aria-hidden="true" className="cybr-btn__tag">
-        R25
-      </span>
+    <Link className={actionVariants[variant]} to={to}>
+      <GlitchContent>{children}</GlitchContent>
     </Link>
   )
 }
@@ -36,16 +36,11 @@ export function ActionButton({
 }: ActionButtonProps) {
   return (
     <button
-      className={`button cybr-btn button--${variant} ${className}`.trim()}
+      className={`${actionVariants[variant]} ${className}`.trim()}
       type="button"
       {...props}
     >
-      <span>{children}</span>
-      <span aria-hidden="true">_</span>
-      <GlitchLayer>{children}_</GlitchLayer>
-      <span aria-hidden="true" className="cybr-btn__tag">
-        R25
-      </span>
+      <GlitchContent>{children}</GlitchContent>
     </button>
   )
 }

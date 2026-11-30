@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react'
 
-export function GlitchLayer({ children, className = '' }: PropsWithChildren<{ className?: string }>) {
+function GlitchLayer({ children, className = '' }: PropsWithChildren<{ className?: string }>) {
   return (
     <span aria-hidden="true" className={`cybr-btn__glitch ${className}`.trim()}>
       {children}

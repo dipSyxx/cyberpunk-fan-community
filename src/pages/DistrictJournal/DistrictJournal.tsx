@@ -102,7 +102,7 @@ function Journal({ district }: { district: District }) {
           <h2 id="district-notes-title">District notes</h2>
           {!profile ? <p>Log in to view and add your district notes.</p>
             : resource.loading ? <p role="status">Loading notes…</p>
-            : resource.error ? <div role="alert">{resource.error.message} <button onClick={resource.retry} type="button"><GlitchContent>Retry</GlitchContent></button></div>
+            : resource.error ? <div role="alert">{resource.error.message} <button className="surface-action" onClick={resource.retry} type="button"><GlitchContent>Retry</GlitchContent></button></div>
             : entries.length > 0 ? (
             <ol>
               {entries.map((entry) => (

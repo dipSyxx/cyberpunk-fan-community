@@ -4,6 +4,7 @@
   gap: 0.625rem;
   padding: 0.875rem;
   border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
   background: var(--color-charcoal);
 }
 
@@ -42,7 +43,7 @@
   min-width: 0;
   padding: 0.5rem 0.625rem;
   border: 1px solid var(--color-cyan);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: var(--color-black);
   color: var(--color-white);
   font: inherit;

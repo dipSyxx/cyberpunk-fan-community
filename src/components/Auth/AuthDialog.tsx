@@ -88,7 +88,7 @@ export function AuthDialog({ mode, onChangeMode, onClose, onAuthenticated }: Aut
       <div className="auth-dialog__panel">
         <header className="auth-dialog__header">
           <h2 id="auth-dialog-title">{registering ? 'Create an account' : 'Log in'}</h2>
-          <button aria-label="Close account dialog" className="dialog-close" disabled={busy} onClick={onClose} type="button">
+          <button aria-label="Close account dialog" className="surface-action" disabled={busy} onClick={onClose} type="button">
             <GlitchContent>Close</GlitchContent>
           </button>
         </header>
@@ -135,7 +135,7 @@ export function AuthDialog({ mode, onChangeMode, onClose, onAuthenticated }: Aut
             {busy ? (registering ? 'Creating account…' : 'Logging in…') : (registering ? 'Create account' : 'Log in')}
           </ActionButton>
         </form>
-        <button className="auth-dialog__switch" disabled={busy} onClick={changeMode} type="button">
+        <button className="surface-action" disabled={busy} onClick={changeMode} type="button">
           <GlitchContent>{registering ? 'Already have an account? Log in' : 'Create an account'}</GlitchContent>
         </button>
       </div>

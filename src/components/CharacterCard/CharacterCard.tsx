@@ -24,7 +24,7 @@ export function CharacterCard({
       <button
         aria-label={`${isFavorite ? 'Remove' : 'Add'} ${character.name} ${isFavorite ? 'from' : 'to'} favorites`}
         aria-pressed={isFavorite}
-        className={`character-card__favorite${isFavorite ? ' is-active' : ''}`}
+        className="surface-action character-card__favorite"
         onClick={() => onToggleFavorite(character.id)}
         type="button"
       >

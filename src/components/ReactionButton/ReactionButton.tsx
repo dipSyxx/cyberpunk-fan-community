@@ -10,7 +10,7 @@ export function ReactionButton({ option, onError }: { option: PollOption, onErro
     <button
       aria-label={`${option.label}. ${option.total.toLocaleString()} total`}
       aria-pressed={option.selected}
-      className={`reaction-button${option.selected ? ' is-active' : ''}`}
+      className="surface-action reaction-button"
       onClick={() => void mutate('vote', { id: option.id, selected: !option.selected }, 'site').catch((error: unknown) => onError(errorMessage(error)))}
       type="button"
     >

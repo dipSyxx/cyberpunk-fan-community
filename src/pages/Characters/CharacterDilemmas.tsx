@@ -58,7 +58,7 @@ function Dilemma({ characterId, legacy, token, hasLink, closePreview }: {
 
   if (!profile) return <p>Log in to write a response and open shared arguments.</p>
   if (detail.loading) return <p role="status">Loading responses?</p>
-  if (detail.error) return <div role="alert">{detail.error.message} <button onClick={detail.retry} type="button"><GlitchContent>Retry</GlitchContent></button></div>
+  if (detail.error) return <div role="alert">{detail.error.message} <button className="surface-action" onClick={detail.retry} type="button"><GlitchContent>Retry</GlitchContent></button></div>
 
   return (
     <>

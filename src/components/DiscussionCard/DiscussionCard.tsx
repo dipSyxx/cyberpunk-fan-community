@@ -46,10 +46,10 @@ export function DiscussionCard({ discussion, highlight, onFeedback, onOpenReply 
       <p className="discussion-card__excerpt"><HighlightedText text={discussion.excerpt} pattern={highlight} /></p>
       <div className="discussion-card__actions">
         <button aria-label={`${liked ? 'Unlike' : 'Like'} discussion. ${likes} likes`} aria-pressed={liked}
-          className={liked ? 'is-active' : undefined} onClick={() => void handleLike()} type="button">
+          className="surface-action" onClick={() => void handleLike()} type="button">
           <GlitchContent><span aria-hidden="true">♥</span> {likes}</GlitchContent>
         </button>
-        <button aria-haspopup="dialog" aria-label={`Open replies, ${replyCountLabel}`} className="discussion-card__reply-toggle" onClick={onOpenReply} type="button">
+        <button aria-haspopup="dialog" aria-label={`Open replies, ${replyCountLabel}`} className="surface-action" onClick={onOpenReply} type="button">
           <GlitchContent>{replyCountLabel} <span aria-hidden="true">→</span></GlitchContent>
         </button>
       </div>

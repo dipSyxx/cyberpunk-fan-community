@@ -65,10 +65,10 @@ export function NightCity() {
           <p role="status">{districtCount}{!showSaved && profile && ` · ${saved.length} saved`}</p>
         </div>
         <div aria-label="Filter districts" className="filter-chips" role="group">
-          <button aria-pressed={!showSaved} onClick={() => setSearchParams({}, { replace: true })} type="button">
+          <button aria-pressed={!showSaved} className="surface-action" onClick={() => setSearchParams({}, { replace: true })} type="button">
             <GlitchContent>All districts</GlitchContent>
           </button>
-          <button aria-pressed={showSaved} onClick={() => setSearchParams({ filter: 'saved' }, { replace: true })}
+          <button aria-pressed={showSaved} className="surface-action" onClick={() => setSearchParams({ filter: 'saved' }, { replace: true })}
             ref={savedFilterRef} type="button">
             <GlitchContent>Saved districts</GlitchContent>
           </button>
