@@ -31,9 +31,39 @@
 
 .surface-action--primary,
 .surface-action--primary:hover:not(:disabled) {
+  --primary-action-shape: polygon(0 0, 100% 0, 100% 100%, 0.625rem 100%, 0 calc(100% - 0.625rem));
   --cybr-content-background: var(--color-yellow);
-  border-color: var(--color-yellow);
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
   color: var(--color-black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.surface-action--primary::before,
+.surface-action--primary::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: var(--primary-action-shape);
+  pointer-events: none;
+  content: '';
+}
+
+.surface-action--primary::before {
+  transform: translate(3px, 3px);
+  background: var(--color-cyan);
+}
+
+.surface-action--primary::after {
+  background: linear-gradient(90deg, var(--color-red) 2px, var(--cybr-content-background) 2px);
+}
+
+.surface-action--primary > .cybr-btn__glitch--content::before {
+  clip-path: var(--primary-action-shape);
 }
 
 .surface-action:disabled {
