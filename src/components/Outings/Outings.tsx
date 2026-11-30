@@ -10,6 +10,7 @@ import { readInGameTime } from '../../data/outings'
 import { ActionButton } from '../Button/Button'
 import { ServerShareLink } from '../ShareLink/ServerShareLink'
 import { ClueComposer } from './ClueComposer'
+import { GlitchContent } from '../Button/GlitchContent'
 
 const dateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'medium' })
 const timeOptions = [
@@ -166,7 +167,7 @@ export function Outings({ savedDistrictIds }: { savedDistrictIds: string[] }) {
           </div>
         )}
         {resource.loading && <p role="status">Loading outings?</p>}
-        {resource.error && <div role="alert">{resource.error.message} <button type="button" onClick={resource.retry}>Retry</button></div>}
+        {resource.error && <div role="alert">{resource.error.message} <button type="button" onClick={resource.retry}><GlitchContent>Retry</GlitchContent></button></div>}
         {!profile && <p>Log in to start outings and save clues.</p>}
         {displayedOuting && (!incomingClue || activeOuting) && (
           <>
@@ -243,7 +244,7 @@ export function Outings({ savedDistrictIds }: { savedDistrictIds: string[] }) {
 
         {journal.entries.length > 0 && (
           <a className="surface-action" href="#outing-journal">
-            Open outing journal <span aria-hidden="true">↓</span>
+            <GlitchContent>Open outing journal <span aria-hidden="true">↓</span></GlitchContent>
           </a>
         )}
         <p className="outings__feedback" role="status">{feedback}</p>
@@ -328,7 +329,7 @@ export function Outings({ savedDistrictIds }: { savedDistrictIds: string[] }) {
                           <ActionButton onClick={() => setClueEntryId(entry.id)} variant="secondary">{entry.clue ? 'Add next stop' : 'Create clue'}</ActionButton>
                         )}
                         <Link className="surface-action" to={districtJournalPath(districtId)} state={{ note: entry.note }}>
-                          Add to district journal <span aria-hidden="true">↗</span>
+                          <GlitchContent>Add to district journal <span aria-hidden="true">↗</span></GlitchContent>
                         </Link>
                       </>
                     )}

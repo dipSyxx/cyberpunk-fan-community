@@ -7,6 +7,7 @@ import { useCommunity, useResource } from '../../api/communityContext'
 import { useFeedbackAction } from '../../api/useFeedbackAction'
 import { DistrictCollections } from './DistrictCollections'
 import { FindingChecks } from './FindingChecks'
+import { GlitchContent } from '../../components/Button/GlitchContent'
 
 const dateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'medium' })
 
@@ -90,7 +91,7 @@ function Journal({ district }: { district: District }) {
       <header className="page-title">
         <h1 className="glitch-heading glitch-heading--yellow">{district.name} journal</h1>
         <p>Keep private notes or exchange individual note files with friends.</p>
-        <Link className="surface-action" to="/night-city"><span aria-hidden="true">←</span> Back to districts</Link>
+        <Link className="surface-action" to="/night-city"><GlitchContent><span aria-hidden="true">←</span> Back to districts</GlitchContent></Link>
       </header>
 
       <div className="district-journal-layout">
@@ -98,7 +99,7 @@ function Journal({ district }: { district: District }) {
           <h2 id="district-notes-title">District notes</h2>
           {!profile ? <p>Log in to view and add your district notes.</p>
             : resource.loading ? <p role="status">Loading notes…</p>
-            : resource.error ? <div role="alert">{resource.error.message} <button onClick={resource.retry} type="button">Retry</button></div>
+            : resource.error ? <div role="alert">{resource.error.message} <button onClick={resource.retry} type="button"><GlitchContent>Retry</GlitchContent></button></div>
             : entries.length > 0 ? (
             <ol>
               {entries.map((entry) => (

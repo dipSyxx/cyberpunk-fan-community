@@ -4,6 +4,7 @@ import { useCommunity, useResource } from '../../api/communityContext'
 import { errorMessage } from '../../api/transport'
 import { HighlightedText } from './DiscussionCard'
 import { isDiscussionBackdrop } from './dialogBackdrop'
+import { GlitchContent } from '../Button/GlitchContent'
 
 interface DiscussionDialogProps {
   discussion: Discussion
@@ -81,12 +82,12 @@ export function DiscussionDialog({ discussion, hidden, highlight, onClose, onRev
           <h2 id="thread-dialog-title" ref={headingRef} tabIndex={-1}>
             {hidden ? 'Story spoilers' : <HighlightedText text={discussion.title} pattern={highlight} />}
           </h2>
-          <button aria-label="Close reply dialog" className="surface-action" onClick={onClose} type="button">Close</button>
+          <button aria-label="Close reply dialog" className="surface-action" onClick={onClose} type="button"><GlitchContent>Close</GlitchContent></button>
         </header>
         {hidden ? (
           <div className="reply-dialog__thread">
             <p>This discussion contains story spoilers.</p>
-            <button className="surface-action" onClick={onReveal} type="button">Reveal discussion</button>
+            <button className="surface-action" onClick={onReveal} type="button"><GlitchContent>Reveal discussion</GlitchContent></button>
           </div>
         ) : (
           <>
@@ -98,7 +99,7 @@ export function DiscussionDialog({ discussion, hidden, highlight, onClose, onRev
               <h3>Replies <span>{discussion.replies}</span></h3>
               {replies.loading && <p role="status">Loading replies…</p>}
               {replies.error && (
-                <p role="alert">{replies.error.message} <button className="surface-action" type="button" onClick={replies.retry}>Retry</button></p>
+                <p role="alert">{replies.error.message} <button className="surface-action" type="button" onClick={replies.retry}><GlitchContent>Retry</GlitchContent></button></p>
               )}
               {replies.value && (replies.value.length ? (
                 <ul aria-label="Replies" className="reply-dialog__replies">
@@ -112,7 +113,7 @@ export function DiscussionDialog({ discussion, hidden, highlight, onClose, onRev
                 <textarea id="thread-reply" maxLength={240} onChange={(event) => { setDraft(event.target.value); setMessage('') }}
                   placeholder="Add to the discussion" required rows={2} value={draft} />
                 <button className="surface-action surface-action--primary" disabled={sending || !draft.trim()} type="submit">
-                  {sending ? 'Posting…' : 'Post reply'}
+                  <GlitchContent>{sending ? 'Posting…' : 'Post reply'}</GlitchContent>
                 </button>
                 {message && <p className="reply-dialog__status" role="status">{message}</p>}
               </form>

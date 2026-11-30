@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useCommunity } from '../../api/communityContext'
+import { GlitchContent } from '../Button/GlitchContent'
 
 interface RelatedDiscussionsProps {
   favoriteCharacterIds?: string[]
@@ -27,7 +28,7 @@ export function RelatedDiscussions({
         {relatedDiscussions.map((discussion) => (
           <li key={discussion.id}>
             <Link className="activity-link" to={`/community?thread=${encodeURIComponent(discussion.id)}`}>
-              {hideSpoilers && discussion.spoiler ? 'Hidden story discussion' : discussion.title} <span aria-hidden="true">→</span>
+              <GlitchContent>{hideSpoilers && discussion.spoiler ? 'Hidden story discussion' : discussion.title} <span aria-hidden="true">→</span></GlitchContent>
             </Link>
           </li>
         ))}

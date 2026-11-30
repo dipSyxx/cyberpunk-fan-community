@@ -7,6 +7,7 @@ import { LegacyImport } from '../../components/Auth/LegacyImport'
 import { InteractionStatus } from '../../components/InteractionStatus/InteractionStatus'
 import { districtJournalPath } from '../../data/districtJournal'
 import { useTransientStatus } from '../../hooks/useTransientStatus'
+import { GlitchContent } from '../../components/Button/GlitchContent'
 
 export function Profile() {
   const { site: { profile, characters, districts, favoriteCharacters, savedDistricts, rating, discussions }, mutate } = useCommunity()
@@ -30,8 +31,8 @@ export function Profile() {
         <h2>Save your Night City</h2>
         <p>Log in to see your saved characters, districts, and discussion activity.</p>
         <div className="profile-actions">
-          <button className="surface-action surface-action--primary" onClick={() => setAuthMode('login')} type="button">Log in</button>
-          <button className="surface-action" onClick={() => setAuthMode('register')} type="button">Create account</button>
+          <button className="surface-action surface-action--primary" onClick={() => setAuthMode('login')} type="button"><GlitchContent>Log in</GlitchContent></button>
+          <button className="surface-action" onClick={() => setAuthMode('register')} type="button"><GlitchContent>Create account</GlitchContent></button>
         </div>
       </section>
       {authMode && <AuthDialog mode={authMode} onChangeMode={setAuthMode} onClose={() => setAuthMode(null)} onAuthenticated={() => setAuthMode(null)} />}
@@ -75,19 +76,19 @@ export function Profile() {
         <section className="profile-panel">
           <h2>Favorite characters</h2>
           {favorites.length ? <ul className="profile-collection">{favorites.map(({ id, name }) => (
-            <li key={id}><Link className="surface-action" to={`/characters?filter=favorites&dilemma=${encodeURIComponent(id)}#character-dilemmas-title`}>{name}</Link></li>
+            <li key={id}><Link className="surface-action" to={`/characters?filter=favorites&dilemma=${encodeURIComponent(id)}#character-dilemmas-title`}><GlitchContent>{name}</GlitchContent></Link></li>
           ))}</ul> : <p>Select the star on a character card to save it here.</p>}
           <Link className="surface-action" to={favorites.length ? '/characters?filter=favorites' : '/characters'}>
-            {favorites.length ? 'View favorites' : 'Browse characters'} <span aria-hidden="true">→</span>
+            <GlitchContent>{favorites.length ? 'View favorites' : 'Browse characters'} <span aria-hidden="true">→</span></GlitchContent>
           </Link>
         </section>
         <section className="profile-panel">
           <h2>Saved districts</h2>
           {districtsSaved.length ? <ul className="profile-collection">{districtsSaved.map(({ id, name }) => (
-            <li key={id}><Link className="surface-action" to={districtJournalPath(id)}>{name} journal</Link></li>
+            <li key={id}><Link className="surface-action" to={districtJournalPath(id)}><GlitchContent>{name} journal</GlitchContent></Link></li>
           ))}</ul> : <p>Save districts from Night City to find their journals here.</p>}
           <Link className="surface-action" to={districtsSaved.length ? '/night-city?filter=saved' : '/night-city'}>
-            {districtsSaved.length ? 'View saved districts' : 'Explore Night City'} <span aria-hidden="true">→</span>
+            <GlitchContent>{districtsSaved.length ? 'View saved districts' : 'Explore Night City'} <span aria-hidden="true">→</span></GlitchContent>
           </Link>
         </section>
         <section className="profile-panel" aria-labelledby="profile-activity">
@@ -97,14 +98,14 @@ export function Profile() {
               {activity.slice(0, 6).map(({ id, mine, title, spoiler }) => (
                 <li key={id}>
                   <Link className="activity-link" to={`/community?thread=${encodeURIComponent(id)}`}>
-                    {profile.hideSpoilers && spoiler ? 'Hidden story discussion' : title}
+                    <GlitchContent>{profile.hideSpoilers && spoiler ? 'Hidden story discussion' : title}</GlitchContent>
                   </Link>
                   <span>{mine ? 'Your post' : 'You replied'}</span>
                 </li>
               ))}
             </ul>
           ) : <p>Your posts and the discussions you reply to will appear here.</p>}
-          <Link className="surface-action" to="/community">Open Community <span aria-hidden="true">→</span></Link>
+          <Link className="surface-action" to="/community"><GlitchContent>Open Community <span aria-hidden="true">→</span></GlitchContent></Link>
         </section>
         <section className="profile-panel">
           <h2>Preferences</h2>
@@ -114,7 +115,7 @@ export function Profile() {
             <span>Hide story spoilers</span>
           </label>
           {rating > 0 && <p>Your character collection rating is {rating} / 5.</p>}
-          <Link className="surface-action" to="/characters#character-rating">Rate the character collection</Link>
+          <Link className="surface-action" to="/characters#character-rating"><GlitchContent>Rate the character collection</GlitchContent></Link>
         </section>
       </div>
       <LegacyImport username={profile.username} />

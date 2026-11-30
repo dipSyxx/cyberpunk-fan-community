@@ -1,6 +1,7 @@
 import type { Discussion } from '../../../shared/community'
 import { useCommunity } from '../../api/communityContext'
 import { errorMessage } from '../../api/transport'
+import { GlitchContent } from '../Button/GlitchContent'
 
 export function HighlightedText({ text, pattern }: { text: string, pattern: RegExp | undefined }) {
   if (!pattern) return text
@@ -39,17 +40,17 @@ export function DiscussionCard({ discussion, highlight, onFeedback, onOpenReply 
       </div>
       <h2>
         <button aria-haspopup="dialog" className="discussion-card__title-action" onClick={onOpenReply} type="button">
-          <HighlightedText text={discussion.title} pattern={highlight} />
+          <GlitchContent><HighlightedText text={discussion.title} pattern={highlight} /></GlitchContent>
         </button>
       </h2>
       <p className="discussion-card__excerpt"><HighlightedText text={discussion.excerpt} pattern={highlight} /></p>
       <div className="discussion-card__actions">
         <button aria-label={`${liked ? 'Unlike' : 'Like'} discussion. ${likes} likes`} aria-pressed={liked}
           className={liked ? 'is-active' : undefined} onClick={() => void handleLike()} type="button">
-          <span aria-hidden="true">♥</span> {likes}
+          <GlitchContent><span aria-hidden="true">♥</span> {likes}</GlitchContent>
         </button>
         <button aria-haspopup="dialog" aria-label={`Open replies, ${replyCountLabel}`} className="discussion-card__reply-toggle" onClick={onOpenReply} type="button">
-          {replyCountLabel} <span aria-hidden="true">→</span>
+          <GlitchContent>{replyCountLabel} <span aria-hidden="true">→</span></GlitchContent>
         </button>
       </div>
     </article>

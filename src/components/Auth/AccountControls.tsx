@@ -16,7 +16,7 @@ export function AccountControls({ username, signingOut, onOpen, onSignOut, onPro
       {username ? (
         <>
           <NavLink className="account-controls__profile" onClick={onProfile} title={`@${username}`} to="/profile">
-            Profile
+            <GlitchContent>Profile</GlitchContent>
           </NavLink>
           <button disabled={signingOut} onClick={(event) => onSignOut(event.currentTarget)} type="button">
             <GlitchContent>{signingOut ? 'Logging out…' : 'Log out'}</GlitchContent>

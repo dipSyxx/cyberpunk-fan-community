@@ -79,7 +79,7 @@ export function Characters() {
           {filters.map((option) => (
             <button aria-pressed={filter === option.value} key={option.value} onClick={() => setSearchParams(
               option.value === 'all' ? {} : { filter: option.value }, { replace: true },
-            )} type="button">{option.label}</button>
+            )} type="button"><GlitchContent>{option.label}</GlitchContent></button>
           ))}
         </div>
         <p role="status">{visibleCharacters.length} {visibleCharacters.length === 1 ? 'character' : 'characters'}</p>
@@ -99,7 +99,7 @@ export function Characters() {
         <div className="collection-empty-state" role="status">
           <h2>{filter === 'favorites' ? 'No favorites yet' : 'No characters in this category'}</h2>
           {filter === 'favorites' && <p>Select the star on a character card to save it here.</p>}
-          <button className="surface-action" onClick={() => setSearchParams({}, { replace: true })} type="button">View all characters</button>
+          <button className="surface-action" onClick={() => setSearchParams({}, { replace: true })} type="button"><GlitchContent>View all characters</GlitchContent></button>
         </div>
       )}
 

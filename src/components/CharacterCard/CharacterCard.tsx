@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { withCharacterImage } from '../../data/characters'
+import { GlitchContent } from '../Button/GlitchContent'
 
 interface CharacterCardProps {
   character: ReturnType<typeof withCharacterImage>
@@ -27,7 +28,7 @@ export function CharacterCard({
         onClick={() => onToggleFavorite(character.id)}
         type="button"
       >
-        <span aria-hidden="true">{isFavorite ? '★' : '☆'}</span>
+        <GlitchContent><span aria-hidden="true">{isFavorite ? '★' : '☆'}</span></GlitchContent>
       </button>
       <div className="character-card__body">
         <p className="character-card__role">{character.role}</p>
@@ -36,7 +37,7 @@ export function CharacterCard({
         {dilemmaPath && (
           <Link aria-label={`View dilemma for ${character.name}`} className="surface-action character-card__dilemma"
             id={`character-dilemma-${character.id}`} to={dilemmaPath}>
-            View dilemma <span aria-hidden="true">→</span>
+            <GlitchContent>View dilemma <span aria-hidden="true">→</span></GlitchContent>
           </Link>
         )}
       </div>

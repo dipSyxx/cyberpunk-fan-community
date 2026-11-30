@@ -8,6 +8,7 @@ import type { Discussion } from '../../../shared/community'
 import { useCommunity } from '../../api/communityContext'
 import { errorMessage } from '../../api/transport'
 import { useTransientStatus } from '../../hooks/useTransientStatus'
+import { GlitchContent } from '../../components/Button/GlitchContent'
 
 const pageSize = 8
 const maxQueryLength = 120
@@ -128,7 +129,7 @@ export function Community() {
           if (profile) dialogRef.current?.showModal()
           else showStatus('Log in to start a discussion.')
         }} type="button">
-          + New post
+          <GlitchContent>+ New post</GlitchContent>
         </button>
       </header>
 
@@ -161,7 +162,7 @@ export function Community() {
                   <h2><HighlightedText text="Story spoilers" pattern={highlight} /></h2>
                   <p className="discussion-card__excerpt">Open this discussion to see its title, post and replies.</p>
                   <button className="surface-action" onClick={() => { reveal(discussion.id); selectThread(discussion.id) }} type="button">
-                    Reveal discussion <span aria-hidden="true">→</span>
+                    <GlitchContent>Reveal discussion <span aria-hidden="true">→</span></GlitchContent>
                   </button>
                 </article>
               ) : (
@@ -172,22 +173,22 @@ export function Community() {
           ) : (
             <div className="collection-empty-state">
               <h3>{terms.length ? 'No matching discussions' : 'No discussions yet'}</h3>
-              {terms.length > 0 && <button className="surface-action" onClick={() => setQuery('')} type="button">Clear search</button>}
+              {terms.length > 0 && <button className="surface-action" onClick={() => setQuery('')} type="button"><GlitchContent>Clear search</GlitchContent></button>}
             </div>
           )}
           {pageCount > 1 && (
             <nav aria-label="Discussion pages" className="community-pagination">
-              <button className="surface-action" disabled={page === 1} onClick={() => selectPage(page - 1)} type="button">Previous</button>
+              <button className="surface-action" disabled={page === 1} onClick={() => selectPage(page - 1)} type="button"><GlitchContent>Previous</GlitchContent></button>
               <ul>
                 {pageNumbers.map((number, index) => (
                   <li key={number}>
                     {index > 0 && number - pageNumbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
                     <button aria-current={number === page ? 'page' : undefined} aria-label={`Page ${number}`}
-                      className="surface-action" onClick={() => selectPage(number)} type="button">{number}</button>
+                      className="surface-action" onClick={() => selectPage(number)} type="button"><GlitchContent>{number}</GlitchContent></button>
                   </li>
                 ))}
               </ul>
-              <button className="surface-action" disabled={page === pageCount} onClick={() => selectPage(page + 1)} type="button">Next</button>
+              <button className="surface-action" disabled={page === pageCount} onClick={() => selectPage(page + 1)} type="button"><GlitchContent>Next</GlitchContent></button>
             </nav>
           )}
         </section>
@@ -201,14 +202,14 @@ export function Community() {
                   {myActivity.slice(0, 3).map((discussion) => (
                     <li key={discussion.id}>
                       <button className="activity-link" onClick={() => selectThread(discussion.id)} type="button">
-                        {isHidden(discussion) ? 'Hidden story discussion' : discussion.title}
+                        <GlitchContent>{isHidden(discussion) ? 'Hidden story discussion' : discussion.title}</GlitchContent>
                       </button>
                       <span>{discussion.mine ? 'Your post' : 'You replied'}</span>
                     </li>
                   ))}
                 </ul>
               ) : <p>Your posts and replies will appear here.</p>}
-              <Link className="surface-action" to="/profile#profile-activity">View profile activity <span aria-hidden="true">→</span></Link>
+              <Link className="surface-action" to="/profile#profile-activity"><GlitchContent>View profile activity <span aria-hidden="true">→</span></GlitchContent></Link>
             </section>
           )}
           <section className="community-panel">
@@ -247,7 +248,7 @@ export function Community() {
               onClick={() => dialogRef.current?.close()}
               type="button"
             >
-              Close
+              <GlitchContent>Close</GlitchContent>
             </button>
           </div>
           <p className="discussion-dialog__note">
@@ -280,10 +281,10 @@ export function Community() {
               onClick={() => dialogRef.current?.close()}
               type="button"
             >
-              Cancel
+              <GlitchContent>Cancel</GlitchContent>
             </button>
             <button className="surface-action surface-action--primary" disabled={sending} type="submit">
-              {sending ? 'Posting…' : 'Publish post'}
+              <GlitchContent>{sending ? 'Posting…' : 'Publish post'}</GlitchContent>
             </button>
           </div>
           {submissionError && <p role="alert">{submissionError}</p>}

@@ -8,6 +8,7 @@ import { sharedToken } from '../../api/share'
 import { useFeedbackAction } from '../../api/useFeedbackAction'
 import { readDilemmaArgument } from '../../data/characterDilemmas'
 import { readShareText, shareTextLimit } from '../../data/shareLinks'
+import { GlitchContent } from '../../components/Button/GlitchContent'
 
 function ArgumentText({ argument }: { argument: Argument }) {
   const [revealed, setRevealed] = useState(false)
@@ -57,7 +58,7 @@ function Dilemma({ characterId, legacy, token, hasLink, closePreview }: {
 
   if (!profile) return <p>Log in to write a response and open shared arguments.</p>
   if (detail.loading) return <p role="status">Loading responses?</p>
-  if (detail.error) return <div role="alert">{detail.error.message} <button onClick={detail.retry} type="button">Retry</button></div>
+  if (detail.error) return <div role="alert">{detail.error.message} <button onClick={detail.retry} type="button"><GlitchContent>Retry</GlitchContent></button></div>
 
   return (
     <>
@@ -148,7 +149,7 @@ export function CharacterDilemmas() {
     <section aria-labelledby="character-dilemmas-title" className="journal-panel character-dilemmas">
       <div className="character-dilemmas__heading">
         <h2 id="character-dilemmas-title" ref={headingRef} tabIndex={-1}>{dilemma.name}’s dilemma</h2>
-        <button className="surface-action" onClick={closeDilemma} type="button">Close dilemma</button>
+        <button className="surface-action" onClick={closeDilemma} type="button"><GlitchContent>Close dilemma</GlitchContent></button>
       </div>
       <h3>{dilemma.question}</h3>
       <Dilemma characterId={dilemma.id} legacy={legacy} token={token} hasLink={hasLink} closePreview={closePreview} key={dilemma.id} />
