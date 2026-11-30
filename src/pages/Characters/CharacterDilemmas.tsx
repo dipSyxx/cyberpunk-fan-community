@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ActionButton } from '../../components/Button/Button'
 import { ServerShareLink } from '../../components/ShareLink/ServerShareLink'
 import type { Argument, DilemmaJournal } from '../../../shared/community'
@@ -122,11 +122,12 @@ export function CharacterDilemmas() {
   const hasLink = Boolean(token) || location.hash.startsWith('#argument=')
   const legacy = !token && hasLink ? readDilemmaArgument(location.hash, dilemmas) : null
   const selectedId = legacy?.characterId ?? searchParams.get('dilemma')
-  const dilemma = dilemmas.find(({ id }) => id === selectedId) ?? dilemmas[0]
+  const dilemma = dilemmas.find(({ id }) => id === selectedId) ?? (hasLink ? dilemmas[0] : undefined)
 
   useEffect(() => {
-    if (hasLink || selectedId) headingRef.current?.focus()
-  }, [hasLink, location.hash, selectedId])
+    const frame = requestAnimationFrame(() => headingRef.current?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [location.key])
 
   const dilemmaPath = (id: string, hash: string) => {
     const params = new URLSearchParams(searchParams)
@@ -135,17 +136,20 @@ export function CharacterDilemmas() {
   }
   if (!dilemma) return null
   const closePreview = () => navigate(dilemmaPath(dilemma.id, ''), { replace: true })
+  const closeDilemma = () => {
+    const params = new URLSearchParams(searchParams)
+    params.delete('dilemma')
+    navigate({ pathname: location.pathname, search: params.toString() }, { replace: true })
+    const target = document.getElementById('character-dilemma-' + dilemma.id) ?? document.getElementById('character-catalog')
+    target?.focus()
+  }
 
   return (
     <section aria-labelledby="character-dilemmas-title" className="journal-panel character-dilemmas">
-      <h2 id="character-dilemmas-title" ref={headingRef} tabIndex={-1}>Character dilemmas</h2>
-      <nav aria-label="Choose a character dilemma" className="outings__actions">
-        {dilemmas.map(({ id, name }) => (
-          <Link aria-current={dilemma.id === id ? 'true' : undefined} className="outings__journal-link" key={id} to={dilemmaPath(id, '#character-dilemmas-title')}>
-            {name}
-          </Link>
-        ))}
-      </nav>
+      <div className="character-dilemmas__heading">
+        <h2 id="character-dilemmas-title" ref={headingRef} tabIndex={-1}>{dilemma.name}’s dilemma</h2>
+        <button className="surface-action" onClick={closeDilemma} type="button">Close dilemma</button>
+      </div>
       <h3>{dilemma.question}</h3>
       <Dilemma characterId={dilemma.id} legacy={legacy} token={token} hasLink={hasLink} closePreview={closePreview} key={dilemma.id} />
     </section>

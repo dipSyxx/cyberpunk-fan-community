@@ -8,7 +8,6 @@ import { districtJournalPath, journalNoteLimit } from '../../data/districtJourna
 import { readOutingClue, relayStopLimit } from '../../data/outingClues'
 import { readInGameTime } from '../../data/outings'
 import { ActionButton } from '../Button/Button'
-import { GlitchContent } from '../Button/GlitchContent'
 import { ServerShareLink } from '../ShareLink/ServerShareLink'
 import { ClueComposer } from './ClueComposer'
 
@@ -243,8 +242,8 @@ export function Outings({ savedDistrictIds }: { savedDistrictIds: string[] }) {
         )}
 
         {journal.entries.length > 0 && (
-          <a className="outings__journal-link" href="#outing-journal">
-            <GlitchContent>Open outing journal</GlitchContent>
+          <a className="surface-action" href="#outing-journal">
+            Open outing journal <span aria-hidden="true">↓</span>
           </a>
         )}
         <p className="outings__feedback" role="status">{feedback}</p>
@@ -328,8 +327,8 @@ export function Outings({ savedDistrictIds }: { savedDistrictIds: string[] }) {
                         {canContinueRelay && (
                           <ActionButton onClick={() => setClueEntryId(entry.id)} variant="secondary">{entry.clue ? 'Add next stop' : 'Create clue'}</ActionButton>
                         )}
-                        <Link className="outings__journal-link" to={districtJournalPath(districtId)} state={{ note: entry.note }}>
-                          <GlitchContent>Add to district journal</GlitchContent>
+                        <Link className="surface-action" to={districtJournalPath(districtId)} state={{ note: entry.note }}>
+                          Add to district journal <span aria-hidden="true">↗</span>
                         </Link>
                       </>
                     )}

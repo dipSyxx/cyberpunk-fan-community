@@ -1,9 +1,8 @@
-import { useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { GlitchContent } from '../../components/Button/GlitchContent'
 import { CharacterCard } from '../../components/CharacterCard/CharacterCard'
 import { InteractionStatus } from '../../components/InteractionStatus/InteractionStatus'
-import { PageMarker } from '../../components/PageMarker/PageMarker'
 import { ReactionButton } from '../../components/ReactionButton/ReactionButton'
 import { RelatedDiscussions } from '../../components/RelatedDiscussions/RelatedDiscussions'
 import type { CharacterRecord } from '../../../shared/community'
@@ -25,19 +24,22 @@ const filters: Array<{ value: CharacterFilter; label: string }> = [
 
 export function Characters() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const { hash } = useLocation()
+  const ratingRef = useRef<HTMLElement>(null)
   const requestedFilter = searchParams.get('filter')
   const filter = filters.find(({ value }) => value === requestedFilter)?.value ?? 'all'
-  const { site: { characters, favoriteCharacters: favorites, rating, ratingAverage, poll }, mutate } = useCommunity()
+  const { site: { characters, favoriteCharacters: favorites, rating, ratingAverage, poll, dilemmas }, mutate } = useCommunity()
   const { status, showStatus } = useTransientStatus()
 
-  const visibleCharacters = useMemo(() => {
-    if (filter === 'favorites') {
-      return characters.filter((character) => favorites.includes(character.id))
-    }
+  useEffect(() => {
+    if (hash !== '#character-rating') return
+    const frame = requestAnimationFrame(() => ratingRef.current?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [hash])
 
-    if (filter === 'all') return characters
-    return characters.filter((character) => character.category === filter)
-  }, [characters, favorites, filter])
+  const visibleCharacters = characters.filter(({ id, category }) =>
+    filter === 'all' || (filter === 'favorites' ? favorites.includes(id) : category === filter))
+  const dilemmaIds = new Set(dilemmas.map(({ id }) => id))
 
   const toggleFavorite = async (id: string) => {
     const character = characters.find((item) => item.id === id)
@@ -72,58 +74,45 @@ export function Characters() {
         <p>Select the star on a character card to add an ally to your profile.</p>
       </header>
 
+      <section aria-label="Character catalog" className="character-toolbar" id="character-catalog" tabIndex={-1}>
+        <div aria-label="Filter characters" className="filter-chips" role="group">
+          {filters.map((option) => (
+            <button aria-pressed={filter === option.value} key={option.value} onClick={() => setSearchParams(
+              option.value === 'all' ? {} : { filter: option.value }, { replace: true },
+            )} type="button">{option.label}</button>
+          ))}
+        </div>
+        <p role="status">{visibleCharacters.length} {visibleCharacters.length === 1 ? 'character' : 'characters'}</p>
+      </section>
+
       {visibleCharacters.length > 0 ? (
         <section aria-label="Character profiles" className="character-grid">
           {visibleCharacters.map((character) => {
             const dilemmaParams = new URLSearchParams(searchParams)
             dilemmaParams.set('dilemma', character.id)
-            return (
-              <div className="character-profile" key={character.id}>
-                <CharacterCard character={withCharacterImage(character)} isFavorite={favorites.includes(character.id)} onToggleFavorite={(id) => void toggleFavorite(id)} />
-                <Link className="outings__journal-link" to={`?${dilemmaParams.toString()}#character-dilemmas-title`}>
-                  <GlitchContent>Open dilemma for {character.name}</GlitchContent>
-                </Link>
-              </div>
-            )
+            return <CharacterCard character={withCharacterImage(character)} isFavorite={favorites.includes(character.id)}
+              dilemmaPath={dilemmaIds.has(character.id) ? `?${dilemmaParams.toString()}#character-dilemmas-title` : undefined}
+              key={character.id} onToggleFavorite={(id) => void toggleFavorite(id)} />
           })}
         </section>
       ) : (
         <div className="collection-empty-state" role="status">
-          <h2>No favorites yet</h2>
-          <p>Choose All and select the star on a character card.</p>
+          <h2>{filter === 'favorites' ? 'No favorites yet' : 'No characters in this category'}</h2>
+          {filter === 'favorites' && <p>Select the star on a character card to save it here.</p>}
+          <button className="surface-action" onClick={() => setSearchParams({}, { replace: true })} type="button">View all characters</button>
         </div>
       )}
 
-      <RelatedDiscussions favoriteCharacterIds={favorites} />
       <CharacterDilemmas />
 
-      <section className="favorite-prompt">
-        <h2 className="section-label section-label--white">Fan poll</h2>
-        <div className="favorite-prompt__reactions">
-          {poll.map((option) => <ReactionButton key={option.id} option={option} onError={showStatus} />)}
-        </div>
-      </section>
-
-      <section aria-label="Character insights" className="character-insights">
-        <article className="character-insight character-insight--cyan">
-          <h2>Filter by role</h2>
-          <div aria-label="Filter characters" className="collection-filter" role="group">
-            {filters.map((option) => (
-              <button
-                aria-pressed={filter === option.value}
-                key={option.value}
-                onClick={() => setSearchParams(
-                  option.value === 'all' ? {} : { filter: option.value },
-                  { replace: true },
-                )}
-                type="button"
-              >
-                <GlitchContent>{option.label}</GlitchContent>
-              </button>
-            ))}
+      <section aria-label="Character insights" className="character-secondary">
+        <div className="favorite-prompt profile-panel">
+          <h2>Fan poll</h2>
+          <div className="favorite-prompt__reactions">
+            {poll.map((option) => <ReactionButton key={option.id} option={option} onError={showStatus} />)}
           </div>
-        </article>
-        <article className="character-insight character-insight--red">
+        </div>
+        <article className="profile-panel" id="character-rating" ref={ratingRef} tabIndex={-1}>
           <h2>Community rating</h2>
           <div aria-label="Rate the character collection" className="character-rating" role="radiogroup">
             {[1, 2, 3, 4, 5].map((value) => (
@@ -144,7 +133,7 @@ export function Characters() {
         </article>
       </section>
 
-      <PageMarker index="02" label="Characters" />
+      <RelatedDiscussions favoriteCharacterIds={favorites} />
       <InteractionStatus status={status} />
     </div>
   )

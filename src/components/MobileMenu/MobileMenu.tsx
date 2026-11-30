@@ -51,7 +51,6 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
             <h2>Navigation</h2>
             <span className="mobile-menu__glitch-close">Close</span>
           </div>
-          <p className="mobile-menu__intro">Build your local fan profile</p>
           <div className="mobile-menu__nav">
             {navigationItems.map((item, index) => {
               const isActive = item.end
@@ -70,7 +69,6 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
               )
             })}
           </div>
-          <p className="mobile-menu__note">Your choices stay on this device</p>
         </div>
       </div>
       <div className="mobile-menu__topline">
@@ -84,7 +82,6 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
           <GlitchContent>Close</GlitchContent>
         </button>
       </div>
-      <p className="mobile-menu__intro">Build your local fan profile</p>
       <nav aria-label="Mobile navigation" className="mobile-menu__nav">
         {navigationItems.map((item, index) => (
           <NavLink
@@ -105,7 +102,6 @@ export function MobileMenu({ accountControls, onClose }: MobileMenuProps) {
         ))}
         {accountControls}
       </nav>
-      <p className="mobile-menu__note">Your choices stay on this device</p>
     </dialog>
   )
 }

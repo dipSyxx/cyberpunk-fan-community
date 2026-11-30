@@ -113,10 +113,6 @@
   overflow-wrap: anywhere;
 }
 
-.character-dilemmas a[aria-current] {
-  color: var(--color-yellow);
-}
-
 .journal-panel h2:focus,
 .journal-panel[tabindex]:focus {
   scroll-margin-block-start: 1rem;

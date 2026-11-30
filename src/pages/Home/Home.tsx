@@ -6,7 +6,6 @@ import { Outings } from '../../components/Outings/Outings'
 import { PageMarker } from '../../components/PageMarker/PageMarker'
 import { RelatedDiscussions } from '../../components/RelatedDiscussions/RelatedDiscussions'
 import { useCommunity } from '../../api/communityContext'
-import { LegacyImport } from '../../components/Auth/LegacyImport'
 
 const favoritesPath = '/characters?filter=favorites'
 const savedDistrictsPath = '/night-city?filter=saved'
@@ -77,7 +76,7 @@ export function Home() {
           Choose your allies, save the districts you love, and join the fan
           conversation. Sign in to save your progress across devices.
         </p>
-        <LinkButton to="/characters">Build my profile</LinkButton>
+        <LinkButton to="/profile">{profile ? 'View my profile' : 'Create a profile'}</LinkButton>
       </section>
 
       <section aria-labelledby="profile-title" className="night-profile">
@@ -132,7 +131,6 @@ export function Home() {
         </dl>
 
         <RelatedDiscussions favoriteCharacterIds={favoriteCharacterIds} savedDistrictIds={savedDistrictIds} />
-        {profile && <LegacyImport username={profile.username} />}
       </section>
 
       <section className="journey-section">

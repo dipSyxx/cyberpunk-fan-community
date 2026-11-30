@@ -8,6 +8,7 @@ import { Community } from './pages/Community/Community'
 import { DistrictJournal } from './pages/DistrictJournal/DistrictJournal'
 import { Home } from './pages/Home/Home'
 import { NightCity } from './pages/NightCity/NightCity'
+import { Profile } from './pages/Profile/Profile'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -33,6 +34,7 @@ function CommunityRoutes() {
             <Route path="/night-city" element={<NightCity />} />
             <Route path="/night-city/:districtId/journal" element={<DistrictJournal />} />
             <Route path="/community" element={<Community />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

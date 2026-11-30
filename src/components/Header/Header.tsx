@@ -41,7 +41,7 @@ export function Header() {
     } else if (menuButtonRef.current?.getClientRects().length) {
       menuButtonRef.current.focus()
     } else {
-      desktopNavRef.current?.querySelector<HTMLButtonElement>('.account-controls button')?.focus()
+      desktopNavRef.current?.querySelector<HTMLElement>('.account-controls a, .account-controls button')?.focus()
     }
   }, [authMode, menuOpen, signingOut, username])
 
@@ -71,7 +71,8 @@ export function Header() {
     }
   }
 
-  const accountControls = <AccountControls username={username} signingOut={signingOut} onOpen={openAuth} onSignOut={signOut} />
+  const accountControls = <AccountControls username={username} signingOut={signingOut} onOpen={openAuth}
+    onSignOut={signOut} onProfile={closeMenu} />
 
   return (
     <>

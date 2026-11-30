@@ -6,7 +6,8 @@
   gap: 0.5rem;
 }
 
-.account-controls button {
+.account-controls button,
+.account-controls .account-controls__profile {
   --cybr-content-background: var(--color-charcoal);
   min-height: 2.75rem;
   padding: 0.25rem 0.625rem;
@@ -20,24 +21,19 @@
   white-space: nowrap;
 }
 
+.account-controls .account-controls__profile {
+  display: inline-flex;
+  height: auto;
+  align-items: center;
+}
+
+.account-controls__profile[aria-current='page'] {
+  color: var(--color-yellow);
+}
+
 .account-controls .account-controls__register {
   --cybr-content-background: var(--color-cyan);
   color: var(--color-black);
-}
-
-.account-controls__username {
-  max-width: 8rem;
-  overflow: hidden;
-  color: var(--color-white);
-  font-size: 0.8125rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mobile-menu__nav .account-controls__username {
-  max-width: none;
-  overflow-wrap: anywhere;
-  white-space: normal;
 }
 
 .auth-dialog {

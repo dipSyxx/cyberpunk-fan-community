@@ -1,28 +1,25 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ActionButton } from '../../components/Button/Button'
-import { GlitchContent } from '../../components/Button/GlitchContent'
-import { DiscussionCard } from '../../components/DiscussionCard/DiscussionCard'
+import { DiscussionCard, HighlightedText } from '../../components/DiscussionCard/DiscussionCard'
+import { DiscussionDialog } from '../../components/DiscussionCard/DiscussionDialog'
+import { isDiscussionBackdrop } from '../../components/DiscussionCard/dialogBackdrop'
 import { InteractionStatus } from '../../components/InteractionStatus/InteractionStatus'
-import { PageMarker } from '../../components/PageMarker/PageMarker'
 import type { Discussion } from '../../../shared/community'
 import { useCommunity } from '../../api/communityContext'
 import { errorMessage } from '../../api/transport'
 import { useTransientStatus } from '../../hooks/useTransientStatus'
 
-function isDiscussionBackdrop(event: MouseEvent<HTMLDialogElement>) {
-  if (event.target !== event.currentTarget) return false
-  const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
-  return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom
-}
+const pageSize = 8
+const maxQueryLength = 120
 
 export function Community() {
   const { site: { profile, discussions: feed }, mutate } = useCommunity()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const pressedBackdrop = useRef(false)
-  const activeSpoilerRef = useRef<HTMLElement>(null)
+  const feedHeadingRef = useRef<HTMLHeadingElement>(null)
   const [searchParams, setSearchParams] = useSearchParams()
   const activeThread = searchParams.get('thread')
+  const activeDiscussion = feed.find(({ id }) => id === activeThread)
   const [guestHideSpoilers, setGuestHideSpoilers] = useState(true)
   const hideSpoilers = profile?.hideSpoilers ?? guestHideSpoilers
   const [revealedDiscussions, setRevealedDiscussions] = useState<string[]>([])
@@ -32,11 +29,58 @@ export function Community() {
   const myActivity = feed.filter(({ myActivity }) => myActivity)
   const isHidden = (discussion: Discussion) =>
     hideSpoilers && discussion.spoiler && !revealedDiscussions.includes(discussion.id)
-  const hiddenActive = feed.some((discussion) => discussion.id === activeThread && isHidden(discussion))
+  const query = (searchParams.get('q') ?? '').slice(0, maxQueryLength)
+  const terms = [...new Set(query.trim().toLowerCase().split(/\s+/).filter(Boolean))]
+  const highlight = terms.length ? new RegExp(
+    '(' + terms.sort((a, b) => b.length - a.length).map((term) => term.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&')).join('|') + ')', 'giu',
+  ) : undefined
+  const results = feed.filter((post) => {
+    const searchable = (isHidden(post) ? [post.author, post.tag] : [post.title, post.excerpt, post.author, post.tag]).join(' ').toLowerCase()
+    return terms.every((term) => searchable.includes(term))
+  })
+  const pageCount = Math.max(1, Math.ceil(results.length / pageSize))
+  const pageParam = searchParams.get('page') ?? ''
+  const page = /^\d+$/.test(pageParam) ? Math.min(pageCount, Math.max(1, Number(pageParam))) : 1
+  const start = (page - 1) * pageSize
+  const displayed = results.slice(start, start + pageSize)
+  const pageNumbers = [...new Set([1, pageCount, page - 1, page, page + 1])]
+    .filter((number) => number >= 1 && number <= pageCount).sort((a, b) => a - b)
 
-  useEffect(() => {
-    if (hiddenActive) activeSpoilerRef.current?.focus()
-  }, [activeThread, hiddenActive])
+  function setQuery(value: string) {
+    const params = new URLSearchParams(searchParams)
+    if (value) params.set('q', value)
+    else params.delete('q')
+    params.delete('page')
+    setSearchParams(params, { replace: true })
+  }
+
+  function selectThread(id: string | null) {
+    const params = new URLSearchParams(searchParams)
+    if (id) params.set('thread', id)
+    else params.delete('thread')
+    setSearchParams(params, { replace: true })
+  }
+
+  function selectPage(nextPage: number) {
+    if (nextPage === page) return
+    const params = new URLSearchParams(searchParams)
+    if (nextPage === 1) params.delete('page')
+    else params.set('page', String(nextPage))
+    setSearchParams(params)
+    feedHeadingRef.current?.focus({ preventScroll: true })
+    feedHeadingRef.current?.scrollIntoView({ block: 'start' })
+  }
+
+  function reveal(id: string) {
+    setRevealedDiscussions((current) => [...current, id])
+  }
+
+  function closeThread() {
+    selectThread(null)
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body) feedHeadingRef.current?.focus({ preventScroll: true })
+    })
+  }
 
   const setHideSpoilers = async (hidden: boolean) => {
     try {
@@ -64,6 +108,7 @@ export function Community() {
       await mutate('discussion', { title, text: excerpt, spoiler: formData.get('spoiler') === 'on' }, 'site')
       form.reset()
       dialogRef.current?.close()
+      setQuery('')
       showStatus('Post published to Community')
     } catch (error) {
       setSubmissionError(errorMessage(error))
@@ -79,98 +124,105 @@ export function Community() {
           <h1 className="glitch-heading glitch-heading--yellow">Community</h1>
           <p>Share your take and discover what other fans are discussing.</p>
         </div>
-        <ActionButton onClick={() => {
+        <button className="surface-action surface-action--primary" onClick={() => {
           if (profile) dialogRef.current?.showModal()
           else showStatus('Log in to start a discussion.')
-        }}>
+        }} type="button">
           + New post
-        </ActionButton>
+        </button>
       </header>
 
-      <label className="community-spoiler-toggle">
-        <input
-          checked={hideSpoilers}
-          onChange={(event) => void setHideSpoilers(event.target.checked)}
-          type="checkbox"
-        />
-        <span>Hide story spoilers</span>
-      </label>
-
       <div className="community-layout">
-        <section aria-labelledby="community-activity-title" className="community-panel community-activity">
-          <h2 id="community-activity-title">My activity</h2>
-          {myActivity.length > 0 ? (
-            <ul>
-              {myActivity.map((discussion) => {
-                const { id, title } = discussion
-                const details = discussion.mine ? 'Your post' : 'You replied'
-
-                return (
-                  <li key={id}>
-                    <Link replace to={`?thread=${encodeURIComponent(id)}`}>
-                      <GlitchContent>{isHidden(discussion) ? 'Hidden story discussion' : title}</GlitchContent>
-                    </Link>
-                    <span>{details}</span>
-                  </li>
-                )
-              })}
-            </ul>
+        <section aria-label="Community discussions" className="community-feed">
+          <div className="community-feed__header">
+            <h2 ref={feedHeadingRef} tabIndex={-1}>Discussions</h2>
+            <p role="status">{results.length ? `${start + 1}–${start + displayed.length} of ${results.length}` : '0 discussions'}</p>
+          </div>
+          <div className="community-controls">
+            <label className="community-search">
+              <span>Search discussions</span>
+              <input maxLength={maxQueryLength} onChange={(event) => setQuery(event.target.value)}
+                placeholder="Title, author, or topic" type="search" value={query} />
+            </label>
+            <label className="community-spoiler-toggle">
+              <input checked={hideSpoilers} onChange={(event) => void setHideSpoilers(event.target.checked)} type="checkbox" />
+              <span>Hide story spoilers</span>
+            </label>
+          </div>
+          {activeThread && !activeDiscussion && <p role="status">This discussion isn’t available.</p>}
+          {displayed.length ? (
+            <div className="discussion-list">
+              {displayed.map((discussion) => isHidden(discussion) ? (
+                <article className="discussion-card discussion-card--spoiler" key={discussion.id}>
+                  <div className="discussion-card__meta">
+                    <p className="discussion-card__author">@<HighlightedText text={discussion.author} pattern={highlight} /></p>
+                    <span className="discussion-card__tag"><HighlightedText text={discussion.tag} pattern={highlight} /></span>
+                  </div>
+                  <h2><HighlightedText text="Story spoilers" pattern={highlight} /></h2>
+                  <p className="discussion-card__excerpt">Open this discussion to see its title, post and replies.</p>
+                  <button className="surface-action" onClick={() => { reveal(discussion.id); selectThread(discussion.id) }} type="button">
+                    Reveal discussion <span aria-hidden="true">→</span>
+                  </button>
+                </article>
+              ) : (
+                <DiscussionCard discussion={discussion} highlight={highlight} key={discussion.id}
+                  onFeedback={showStatus} onOpenReply={() => selectThread(discussion.id)} />
+              ))}
+            </div>
           ) : (
-            <p>Your posts and the discussions you reply to will appear here.</p>
+            <div className="collection-empty-state">
+              <h3>{terms.length ? 'No matching discussions' : 'No discussions yet'}</h3>
+              {terms.length > 0 && <button className="surface-action" onClick={() => setQuery('')} type="button">Clear search</button>}
+            </div>
+          )}
+          {pageCount > 1 && (
+            <nav aria-label="Discussion pages" className="community-pagination">
+              <button className="surface-action" disabled={page === 1} onClick={() => selectPage(page - 1)} type="button">Previous</button>
+              <ul>
+                {pageNumbers.map((number, index) => (
+                  <li key={number}>
+                    {index > 0 && number - pageNumbers[index - 1] > 1 && <span aria-hidden="true">…</span>}
+                    <button aria-current={number === page ? 'page' : undefined} aria-label={`Page ${number}`}
+                      className="surface-action" onClick={() => selectPage(number)} type="button">{number}</button>
+                  </li>
+                ))}
+              </ul>
+              <button className="surface-action" disabled={page === pageCount} onClick={() => selectPage(page + 1)} type="button">Next</button>
+            </nav>
           )}
         </section>
 
-        <section aria-label="Community discussions" className="discussion-list">
-          {activeThread && !feed.some(({ id }) => id === activeThread) ? (
-            <p role="status">This discussion isn’t available.</p>
-          ) : null}
-          {feed.map((discussion) => isHidden(discussion) ? (
-            <article
-              className="discussion-card discussion-card--spoiler"
-              key={discussion.id}
-              ref={activeThread === discussion.id ? activeSpoilerRef : undefined}
-              tabIndex={-1}
-            >
-              <h2>Story spoilers</h2>
-              <p className="discussion-card__excerpt">The title, post and replies are hidden.</p>
-              <ActionButton
-                onClick={() => setRevealedDiscussions((current) => [...current, discussion.id])}
-                variant="secondary"
-              >
-                Reveal spoilers
-              </ActionButton>
-            </article>
-          ) : (
-            <DiscussionCard
-              discussion={discussion}
-              key={discussion.id}
-              onCloseReply={() => setSearchParams({}, { replace: true })}
-              onFeedback={showStatus}
-              onOpenReply={() => setSearchParams({ thread: discussion.id }, { replace: true })}
-              replyDialogOpen={activeThread === discussion.id}
-            />
-          ))}
-        </section>
-
         <aside className="community-sidebar">
-          <section className="community-panel community-panel--cyan">
-            <h2>Trending</h2>
-            <p># Phantom Liberty</p>
-            <p># Favorite endings</p>
-            <p># Best builds</p>
-            <p># Night City photos</p>
-          </section>
-          <section className="community-panel community-panel--red">
+          {profile && (
+            <section aria-labelledby="community-activity-title" className="community-panel community-activity">
+              <h2 id="community-activity-title">My activity</h2>
+              {myActivity.length ? (
+                <ul>
+                  {myActivity.slice(0, 3).map((discussion) => (
+                    <li key={discussion.id}>
+                      <button className="activity-link" onClick={() => selectThread(discussion.id)} type="button">
+                        {isHidden(discussion) ? 'Hidden story discussion' : discussion.title}
+                      </button>
+                      <span>{discussion.mine ? 'Your post' : 'You replied'}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p>Your posts and replies will appear here.</p>}
+              <Link className="surface-action" to="/profile#profile-activity">View profile activity <span aria-hidden="true">→</span></Link>
+            </section>
+          )}
+          <section className="community-panel">
             <h2>Community rules</h2>
-            <p>01&nbsp;&nbsp; Respect other fans</p>
-            <p>02&nbsp;&nbsp; Mark story spoilers</p>
-            <p>03&nbsp;&nbsp; Keep discussions relevant</p>
+            <ul><li>Respect other fans.</li><li>Mark story spoilers.</li><li>Keep discussions relevant.</li></ul>
           </section>
         </aside>
       </div>
 
-      <PageMarker index="04" label="Community" />
       <InteractionStatus status={status} />
+      {activeDiscussion && (
+        <DiscussionDialog discussion={activeDiscussion} hidden={isHidden(activeDiscussion)} highlight={highlight}
+          key={activeDiscussion.id} onClose={closeThread} onReveal={() => reveal(activeDiscussion.id)} />
+      )}
 
       <dialog
         aria-labelledby="new-discussion-title"
@@ -187,16 +239,15 @@ export function Community() {
         <form onSubmit={handleSubmit}>
           <div className="discussion-dialog__heading">
             <div>
-              <p className="dialog-kicker">New transmission</p>
               <h2 id="new-discussion-title">Start a discussion</h2>
             </div>
             <button
               aria-label="Close discussion form"
-              className="dialog-close"
+              className="surface-action"
               onClick={() => dialogRef.current?.close()}
               type="button"
             >
-              <GlitchContent>Close</GlitchContent>
+              Close
             </button>
           </div>
           <p className="discussion-dialog__note">
@@ -225,14 +276,14 @@ export function Community() {
           </label>
           <div className="discussion-dialog__actions">
             <button
-              className="button button--secondary"
+              className="surface-action"
               onClick={() => dialogRef.current?.close()}
               type="button"
             >
-              <GlitchContent>Cancel</GlitchContent>
+              Cancel
             </button>
-            <button className="button button--primary" disabled={sending} type="submit">
-              <GlitchContent>{sending ? 'Posting…' : 'Publish post'}</GlitchContent>
+            <button className="surface-action surface-action--primary" disabled={sending} type="submit">
+              {sending ? 'Posting…' : 'Publish post'}
             </button>
           </div>
           {submissionError && <p role="alert">{submissionError}</p>}

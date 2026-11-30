@@ -1,7 +1,6 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { ActionButton } from '../../components/Button/Button'
-import { GlitchContent } from '../../components/Button/GlitchContent'
 import { exportDistrictEntry, journalNoteLimit, readDistrictEntry, type DistrictJournalEntry } from '../../data/districtJournal'
 import type { District, DistrictJournal as JournalData } from '../../../shared/community'
 import { useCommunity, useResource } from '../../api/communityContext'
@@ -91,7 +90,7 @@ function Journal({ district }: { district: District }) {
       <header className="page-title">
         <h1 className="glitch-heading glitch-heading--yellow">{district.name} journal</h1>
         <p>Keep private notes or exchange individual note files with friends.</p>
-        <Link className="outings__journal-link" to="/night-city"><GlitchContent>Back to districts</GlitchContent></Link>
+        <Link className="surface-action" to="/night-city"><span aria-hidden="true">←</span> Back to districts</Link>
       </header>
 
       <div className="district-journal-layout">
