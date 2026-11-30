@@ -168,15 +168,6 @@
   white-space: pre-wrap;
 }
 
-.district-card__journal {
-  max-width: calc(100% - 2.25rem);
-  margin-top: auto;
-  color: var(--color-cyan);
-  font-size: 0.75rem;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
 .district-journal-page,
 .district-journal-layout,
 .district-journal-tools {

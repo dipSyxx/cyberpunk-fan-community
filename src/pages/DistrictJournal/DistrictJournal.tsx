@@ -20,6 +20,7 @@ export function DistrictJournal() {
 
 function Journal({ district }: { district: District }) {
   const { state } = useLocation()
+  const fromSaved = state?.fromSaved === true
   const { site: { profile } } = useCommunity()
   const resource = useResource<JournalData>(profile ? `journal/${district.id}` : null)
   const entries = resource.value?.entries ?? []
@@ -89,9 +90,11 @@ function Journal({ district }: { district: District }) {
   return (
     <div className="figma-page district-journal-page">
       <header className="page-title">
+        <Link className="surface-action" to={fromSaved ? '/night-city?filter=saved' : '/night-city'}>
+          <GlitchContent><span aria-hidden="true">←</span> {fromSaved ? 'Back to saved districts' : 'Back to districts'}</GlitchContent>
+        </Link>
         <h1 className="glitch-heading glitch-heading--yellow">{district.name} journal</h1>
         <p>Keep private notes or exchange individual note files with friends.</p>
-        <Link className="surface-action" to="/night-city"><GlitchContent><span aria-hidden="true">←</span> Back to districts</GlitchContent></Link>
       </header>
 
       <div className="district-journal-layout">

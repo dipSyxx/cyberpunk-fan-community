@@ -8,17 +8,8 @@
     gap: 1.25rem;
   }
 
-  .figma-page--night-city {
-    padding-top: 1rem;
-    gap: 1rem;
-  }
-
   .media-card {
     height: clamp(12.8125rem, 52vw, 24rem);
-  }
-
-  .media-card--japantown {
-    height: clamp(13.75rem, 56vw, 25rem);
   }
 
   .media-card h2 {
@@ -39,11 +30,6 @@
 
   .featured-cyber__card {
     height: clamp(5.625rem, 16vw, 7.5rem);
-  }
-
-  .district-card,
-  .discussion-card--trending {
-    height: clamp(8.25rem, 22vw, 10rem);
   }
 
   .mobile-menu {
@@ -193,8 +179,7 @@
     box-shadow: inset 0 -0.25rem 0 var(--color-red);
   }
 
-  .figma-page,
-  .figma-page--night-city {
+  .figma-page {
     padding: 1.625rem var(--desktop-gutter) 2.5rem;
     gap: 0;
   }
@@ -441,128 +426,6 @@
     padding: 0.5rem 1rem;
     border-radius: 1.25rem;
     font-size: 0.875rem;
-  }
-
-  .figma-page--night-city {
-    padding-top: 1.625rem;
-  }
-
-  .night-city-hero {
-    display: grid;
-    height: 24.375rem;
-    grid-template-columns: minmax(0, 820fr) minmax(0, 480fr);
-    gap: 1.75rem;
-  }
-
-  .night-city-copy {
-    display: flex;
-    padding-top: 0.875rem;
-    flex-direction: column;
-  }
-
-  .media-card--japantown {
-    height: 24.375rem;
-    border-color: rgba(252, 238, 9, 0.9);
-    box-shadow: 4px 4px 0 rgba(252, 238, 9, 0.26);
-  }
-
-  .media-card--japantown .media-card__accent {
-    top: 1.6875rem;
-    left: 1.6875rem;
-    width: 10.625rem;
-    height: 0.3125rem;
-  }
-
-  .night-city-copy .glitch-heading {
-    font-size: 3.375rem;
-    line-height: 1.2;
-  }
-
-  .night-city-intro {
-    margin-top: 0.5625rem;
-    color: #a6b2ba;
-    font-size: 1.0625rem;
-  }
-
-  .city-facts {
-    display: flex;
-    height: auto;
-    margin-top: 0.8125rem;
-    flex-direction: column;
-    gap: 0.875rem;
-    overflow: visible;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .city-facts > div {
-    display: flex;
-    height: 4rem;
-    padding: 0.875rem;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    border: 1px solid rgba(0, 240, 255, 0.82);
-    border-radius: 0;
-    background: var(--color-surface);
-    box-shadow: 4px 4px 0 rgba(0, 240, 255, 0.28);
-  }
-
-  .city-facts > div:nth-child(2) {
-    border-color: rgba(252, 238, 9, 0.82);
-    box-shadow: 4px 4px 0 rgba(252, 238, 9, 0.28);
-  }
-
-  .city-facts > div:nth-child(3) {
-    border-color: rgba(255, 49, 87, 0.82);
-    box-shadow: 4px 4px 0 rgba(255, 49, 87, 0.28);
-  }
-
-  .city-facts dt {
-    color: #a6b2ba;
-    font-size: 0.75rem;
-  }
-
-  .city-facts dd {
-    order: initial;
-    font-size: 1.125rem;
-  }
-
-  .district-heading {
-    margin-top: 2.125rem;
-  }
-
-  .night-city-section-title {
-    font-size: 1.5rem;
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-
-  .figma-page--night-city .district-grid {
-    margin-top: 1.3125rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.125rem;
-  }
-
-  .district-card {
-    height: 10.625rem;
-    padding: 1.125rem;
-    gap: 0.625rem;
-  }
-
-  .district-card h2 {
-    font-size: 1.5rem;
-  }
-
-  .district-card p {
-    color: #a6b2ba;
-    font-size: 0.8125rem;
-  }
-
-  .figma-page--night-city .page-marker {
-    margin-top: 1.5625rem;
-    gap: 1.6875rem;
   }
 
   .figma-page--community {
