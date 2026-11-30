@@ -460,6 +460,22 @@
     object-fit: contain;
   }
 
+  .character-card--portrait {
+    height: auto;
+    min-height: 16.875rem;
+  }
+
+  .character-card--portrait .character-card__image {
+    display: block;
+    width: min(100%, 9rem);
+    margin-inline: auto;
+    object-fit: cover;
+  }
+
+  .character-card--portrait .character-card__body {
+    width: auto;
+  }
+
   .character-card__shade,
   .character-card__accent {
     display: none;

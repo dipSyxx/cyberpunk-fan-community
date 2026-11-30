@@ -18,7 +18,7 @@ export function CharacterCard({
       : character.name
 
   return (
-    <article className={`character-card character-card--${character.accent}`}>
+    <article className={`character-card character-card--${character.accent}${character.isPortrait ? ' character-card--portrait' : ''}`}>
       <button
         aria-label={`${isFavorite ? 'Remove' : 'Add'} ${character.name} ${isFavorite ? 'from' : 'to'} favorites`}
         aria-pressed={isFavorite}
@@ -34,7 +34,7 @@ export function CharacterCard({
         alt={character.imageAlt}
         className="character-card__image"
         src={character.image}
-        style={{ objectPosition: character.imagePosition ?? undefined }}
+        style={character.isPortrait ? undefined : { objectPosition: character.imagePosition ?? undefined }}
       />
       <span className="character-card__shade" aria-hidden="true" />
       <div className="character-card__body">

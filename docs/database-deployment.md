@@ -96,6 +96,22 @@ SELECT (SELECT COUNT(*) FROM cyberpunk_community.characters) AS characters,
 
 For the integration suite, set `CYBERPUNK_DB_TEST=1`, `CYBERPUNK_DB_HOST=127.0.0.1`, a dedicated non-default loopback port, `CYBERPUNK_DB_USER=cyberpunk_test`, its password, and a test auth secret. Apply migrations to that disposable instance first and run `npm run test:integration`. The suite creates two unique test accounts and leaves its fixtures in the test instance.
 
+## Optional demo content
+
+Apply these seed files with the database migration account or a database administrator after the three migrations. The community seed adds clearly labeled `demo_` profiles, discussions, replies, reactions, and outing and journal examples. Demo profiles have no credentials. Both files can be reapplied without duplicating the records.
+
+```bash
+sudo mariadb --default-character-set=utf8mb4 cyberpunk_community < server/seeds/demo-community.sql
+```
+
+Deploy the frontend that includes the six new image keys before loading the catalog seed. The catalog seed adds six characters with dilemmas and connects the existing Panam poll option to her character.
+
+```bash
+sudo mariadb --default-character-set=utf8mb4 cyberpunk_community < server/seeds/character-expansion.sql
+```
+
+New character images come from the [official Cyberpunk 2077 cosplay guides](https://www.cyberpunk.net/en/cosplay-guides). See the [CD PROJEKT RED fan content guidelines](https://www.cdprojektred.com/fan-content).
+
 ## API service
 
 Build the frontend with `npm run build`. Install runtime dependencies with `npm ci --omit=dev` on the service host if the build is done elsewhere. Deploy the API code and migrated schema before the frontend.

@@ -1542,6 +1542,21 @@ h3 {
   background: rgba(7, 9, 11, 0.42);
 }
 
+.character-card--portrait .character-card__image {
+  inset-inline-start: auto;
+  width: clamp(6rem, 28%, 11rem);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.character-card--portrait .character-card__shade {
+  background: linear-gradient(to right, var(--color-surface) 70%, transparent 90%);
+}
+
+.character-card--portrait {
+  min-height: 9rem;
+}
+
 .character-card__body,
 .district-card {
   display: flex;
@@ -1550,6 +1565,10 @@ h3 {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem;
+}
+
+.character-card--portrait .character-card__body {
+  width: 70%;
 }
 
 .character-card h2,
